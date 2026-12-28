@@ -37,6 +37,8 @@ dev = [
     "sphinx",
     "furo",
     "sphinx-autodoc-typehints",
+    "myst-nb",
+    "ipykernel",
     # zfpy has no wheels for Python 3.10 - interop tests skipped.
     "zfpy; python_version >= '3.11'",
 ]
