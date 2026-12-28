@@ -1,0 +1,14 @@
+# Extra files to include in the source distribution that setuptools
+# would miss on its own
+include LICENSE README.md setup.py
+include zfpbind/_core.pyx zfpbind/_zfp.pxd zfpbind/_zfparray.hpp zfpbind/_zfpstream.hpp
+
+# zfp sources (git submodule at zfp commit f55520c) that we depend on
+include extern/zfp/LICENSE extern/zfp/NOTICE
+graft extern/zfp/include
+graft extern/zfp/src
+prune extern/zfp/src/cuda_zfp
+exclude extern/zfp/src/CMakeLists.txt extern/zfp/src/Makefile
+
+graft tests
+global-exclude *.py[cod] __pycache__

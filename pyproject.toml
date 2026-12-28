@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=77", "Cython>=3.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zfpBind"
+version = "0.1.0"
+description = "Python bindings for the zfp compression library"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LGPL-3.0-or-later"
+license-files = ["LICENSE", "extern/zfp/LICENSE", "extern/zfp/NOTICE"]
+authors = [
+    {name = "Byron-Selvage", email = "bselvage@mines.edu"},
+]
+keywords = ["zfp", "compression", "python", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Cython",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering",
+    "Topic :: System :: Archiving :: Compression",
+]
+
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.urls]
+Documentation = "https://byron-selvage.github.io/zfpBind/"
+Source = "https://github.com/Byron-Selvage/zfpBind"
+
+[project.optional-dependencies]
+dev = [
+	"pytest",
+	"ruff",
+    "sphinx",
+    "furo",
+    "sphinx-autodoc-typehints",
+]
+
+[tool.setuptools]
+packages = ["zfpbind"]
+
+# Keep build only files out of package wheel
+[tool.setuptools.exclude-package-data]
+zfpbind = ["*.pyx", "*.pxd", "*.hpp", "*.cpp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.cibuildwheel]
+build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+skip = "*-musllinux_* *-win32 *-manylinux_i686"
+test-requires = ["pytest"]
+test-command = "pytest {project}/tests"
+
+[tool.cibuildwheel.macos]
+environment = {MACOSX_DEPLOYMENT_TARGET = "10.15"}
+
+[tool.ruff]
+line-length = 80
+extend-exclude = ["extern"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W"]
+ignore = []
