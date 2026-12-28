@@ -28,7 +28,11 @@ extension = Extension(
     "zfpbind._core",
     sources=["zfpbind/_core.pyx", *zfp_sources],
     include_dirs=[f"{ZFP}/include", "zfpbind"],
-    depends=["zfpbind/_zfparray.hpp", "zfpbind/_zfpstream.hpp", "zfpbind/_zfp.pxd"],
+    depends=[
+        "zfpbind/_zfparray.hpp",
+        "zfpbind/_zfpstream.hpp",
+        "zfpbind/_zfp.pxd",
+    ],
     libraries=[] if sys.platform == "win32" else ["m"],
     language="c++",
 )
