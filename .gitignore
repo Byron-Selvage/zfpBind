@@ -103,3 +103,6 @@ prof/
 
 # VSCode stuff
 .vscode/
+
+# Cython output
+zfpbind/_core.cpp
