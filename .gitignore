@@ -55,6 +55,10 @@ coverage.xml
 # Sphinx documentation
 docs/_build/
 
+# myst-nb notebook execution
+.jupyter_cache/
+jupyter_execute/
+
 # PyBuilder
 target/
 
