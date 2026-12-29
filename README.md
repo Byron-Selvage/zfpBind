@@ -1,6 +1,7 @@
 # zfpBind
 
-![Python versions tested](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue)
+![Python versions tested](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue) 
+[![DOI](https://zenodo.org/badge/github/1479665759.svg)](https://doi.org/10.5281/zenodo.25737560)
 
 zfpBind provides Python bindings for [zfp](https://github.com/LLNL/zfp), LLNL's compressed format for floating-point and integer arrays. All compression is done by zfp's C/C++ code.
 
@@ -73,6 +74,9 @@ Full documentation is available at [byron-selvage.github.io/zfpBind](https://byr
 - [zfpBind vs zfpy](https://byron-selvage.github.io/zfpBind/zfpy.html)
 - [Examples](https://byron-selvage.github.io/zfpBind/examples/basic_usage.html)
 - [API reference](https://byron-selvage.github.io/zfpBind/api/index.html)
+
+## Citation
+Byron Selvage. (2026). Byron-Selvage/zfpBind: v0.1.1 (Version v0.1.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25737563
 
 ## License
 
